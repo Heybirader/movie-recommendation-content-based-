@@ -1,7 +1,16 @@
 import pickle
 
+from huggingface_hub import hf_hub_download
+import pickle
+
+model_path = hf_hub_download(
+    repo_id="rajeev4u/movie-recommender-data",
+    filename="similarity.pkl"
+)
+
+similarity = pickle.load(open(model_path, 'rb'))
+
 movies = pickle.load(open('movies.pkl', 'rb'))
-similarity = pickle.load(open('similarity.pkl', 'rb'))
 
 def recommend(movie):
 
